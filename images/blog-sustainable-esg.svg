@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+  <title id="title">Sustainable Regional Pricing and Digital Equity</title>
+  <desc id="desc">Minimalist editorial chart illustrating Fair Access Score, Tier-1 green cross-subsidy, and regional grid carbon intensity.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" rx="24" fill="url(#bg)"/>
+  <g opacity="0.12" stroke="#a7f3d0" stroke-width="1">
+    <line x1="80" y1="150" x2="1120" y2="150"/>
+    <line x1="80" y1="300" x2="1120" y2="300"/>
+    <line x1="80" y1="450" x2="1120" y2="450"/>
+  </g>
+  <g transform="translate(90, 95)">
+    <rect x="0" y="0" width="490" height="440" rx="18" fill="#111c30" stroke="#10b981" stroke-opacity="0.45" stroke-width="2"/>
+    <text x="32" y="52" fill="#34d399" font-family="Poppins, Arial, sans-serif" font-size="15" font-weight="700">SOCIAL EQUITY &#183; UN SDG 10</text>
+    <text x="32" y="96" fill="#f8fafc" font-family="Poppins, Arial, sans-serif" font-size="30" font-weight="700">Fair Access Score</text>
+    <rect x="32" y="138" width="426" height="66" rx="12" fill="#064e3b" fill-opacity="0.5"/>
+    <text x="54" y="178" fill="#a7f3d0" font-family="Poppins, Arial, sans-serif" font-size="22" font-weight="700">92 / 100 &#183; High Digital Equity</text>
+    <rect x="32" y="232" width="426" height="14" rx="7" fill="#1e293b"/>
+    <rect x="32" y="232" width="380" height="14" rx="7" fill="#10b981"/>
+    <text x="32" y="290" fill="#cbd5e1" font-family="Roboto, Arial, sans-serif" font-size="17">PPP-aligned access across 135+ countries</text>
+    <text x="32" y="325" fill="#94a3b8" font-family="Roboto, Arial, sans-serif" font-size="16">Reduces lock-out without eroding Tier-1 ARPU</text>
+  </g>
+  <g transform="translate(620, 95)">
+    <rect x="0" y="0" width="490" height="440" rx="18" fill="#111c30" stroke="#34d399" stroke-opacity="0.35" stroke-width="2"/>
+    <text x="32" y="52" fill="#93c5fd" font-family="Poppins, Arial, sans-serif" font-size="15" font-weight="700">ENVIRONMENTAL ACCOUNTABILITY</text>
+    <text x="32" y="96" fill="#f8fafc" font-family="Poppins, Arial, sans-serif" font-size="30" font-weight="700">Tier-1 Green Margin</text>
+    <rect x="32" y="138" width="426" height="66" rx="12" fill="#1e293b"/>
+    <text x="54" y="178" fill="#f8fafc" font-family="Poppins, Arial, sans-serif" font-size="22" font-weight="700">+2% Tier-1 &#8594; Climate &amp; Equity Pool</text>
+    <rect x="32" y="236" width="195" height="40" rx="20" fill="#065f46"/>
+    <text x="129" y="262" text-anchor="middle" fill="#a7f3d0" font-family="Roboto, Arial, sans-serif" font-size="15" font-weight="700">Low Carbon Grid</text>
+    <rect x="245" y="236" width="213" height="40" rx="20" fill="#7f1d1d"/>
+    <text x="351" y="262" text-anchor="middle" fill="#fecaca" font-family="Roboto, Arial, sans-serif" font-size="15" font-weight="700">High Carbon Grid</text>
+    <text x="32" y="325" fill="#cbd5e1" font-family="Roboto, Arial, sans-serif" font-size="16">Fund carbon removal &amp; cross-subsidize access</text>
+  </g>
+</svg>

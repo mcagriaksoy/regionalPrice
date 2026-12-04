@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>About &amp; Data Methodology | Regional Price Calculator</title>
+	<meta name="description" content="Learn how Regional Price Calculator works, what economic datasets power the 135-country pricing suggestions, and our editorial standards.">
+	<meta name="author" content="M.***Y">
+	<meta name="verify-admitad" content="c7a7d1aaae">
+	<link rel="canonical" href="https://regionalpricecalculator.com/about.html">
+	<link rel="icon" href="favicon.svg" type="image/svg+xml">
+	<link rel="icon" href="favicon.ico" type="image/x-icon">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap">
+	<link rel="stylesheet" href="css/style.css">
+	<link rel="stylesheet" href="css/modern-ui.css">
+</head>
+<body>
+	<div id="header-placeholder"></div>
+
+	<main>
+		<section class="rp-page-head">
+			<div class="container">
+				<div class="rp-doc">
+					<span class="rp-eyebrow">About &amp; Methodology</span>
+					<h1>About Regional Price Calculator</h1>
+					<p class="rp-lede">An independent pricing tool and research library built to help indie developers, game studios, and SaaS teams set fair, sustainable prices across 135+ countries.</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="page-section">
+			<div class="container">
+				<div class="rp-doc">
+					<h2>Why We Built Regional Price Calculator</h2>
+					<p>When launching a digital product globally, most billing platforms default to converting a US Dollar or Euro price using spot foreign exchange rates. While simple, exchange-rate-only pricing often makes software, mobile apps, and PC games unaffordable in high-growth regions such as Southeast Asia, Latin America, and South Asia.</p>
+					<p>Regional Price Calculator was created by <strong>M.***Y</strong> to give product teams a fast, transparent starting baseline—combining country-level wage data, purchasing power context, and live exchange rates in one browser-based tool with zero sign-up friction.</p>
+
+					<h2>How Calculations Work</h2>
+					<p>All calculations run directly in your browser using our client-side pricing engine:</p>
+					<ul>
+						<li><strong>Minimum Wage Ratio (Default):</strong> Scales your base price proportionally using monthly full-time minimum wage benchmarks in USD across 135+ markets.</li>
+						<li><strong>Hybrid Mode:</strong> Blends minimum wage ratios (40%), relative price level / PPP indicators (30%), and GDP per capita (30%) for balanced recommendations.</li>
+						<li><strong>Configurable Guardrails:</strong> By default, price differences are capped at &plusmn;80% to avoid extreme outliers. You can adjust the cap, set hard minimum/maximum floors, or apply store-friendly rounding (such as charm <code>.99</code> pricing).</li>
+						<li><strong>Live Exchange Rates:</strong> Local currency equivalents are fetched live via public exchange-rate APIs (Open Exchange Rates / Frankfurter) and cached per session for speed.</li>
+					</ul>
+
+					<h2>Editorial Standards &amp; Independence</h2>
+					<p>Our platform guides (covering Steam, Roblox, Apple App Store, Google Play, SaaS PPP, and regional markets such as Indonesia, Brazil, and Southeast Asia) are written to provide practical, verifiable benchmarks rather than hype. Whenever third-party datasets or official platform announcements (such as Valve's Steamworks conversion updates) are referenced, we cite the original source directly.</p>
+					<p>Calculated prices are intended as a structured starting draft—always review local taxes (VAT/GST), platform commissions, and storefront price tiers before publishing live changes.</p>
+
+					<h2>Contact &amp; Feedback</h2>
+					<p>Spotted an outdated country wage figure, want to suggest a new platform guide, or need help with API access? Reach us directly at <a href="mailto:regionalprice@zohomail.eu">regionalprice@zohomail.eu</a> or via the <a href="index.html#contact-section">contact form</a>.</p>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<div id="footer-placeholder"></div>
+	<script src="js/common-loader.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Regional Price Calculator Works: Formula, Guardrails &amp; Exports</title>
+  <meta name="description" content="A transparent walkthrough of how Regional Price Calculator computes country prices across 135+ markets using wage ratios, ±80% guardrails, smart rounding, live FX, and Stripe/JSON exports.">
+  <meta name="keywords" content="how regional price calculator works, regional pricing formula, minimum wage ratio pricing, PPP calculator methodology, Stripe regional pricing CSV">
+  <meta name="author" content="M.***Y">
+  <link rel="canonical" href="https://regionalpricecalculator.com/blog/how-regional-price-calculator-works.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How Regional Price Calculator Works: Formula, Guardrails &amp; Exports">
+  <meta property="og:description" content="See the exact math, ±80% cap, currency-aware rounding, and Stripe/Paddle export workflow behind RegionalPrice.">
+  <meta property="og:url" content="https://regionalpricecalculator.com/blog/how-regional-price-calculator-works.html">
+  <meta property="og:image" content="https://regionalpricecalculator.com/images/og-default.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How Regional Price Calculator Works">
+  <meta name="twitter:description" content="Exact formula, ±80% guardrails, smart rounding, and Stripe/JSON exports explained.">
+  <meta name="twitter:image" content="https://regionalpricecalculator.com/images/og-default.jpg">
+
+  <script type="application/ld+json" data-site-author-schema>
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": "How Regional Price Calculator Works: Formula, Guardrails & Exports",
+        "description": "Step-by-step explanation of Regional Price Calculator's wage ratio formula, hybrid PPP/GDP mode, smart psychological rounding, live FX conversion, and developer exports.",
+        "author": {"@type": "Person","name": "M.***Y"},
+        "publisher": {
+          "@type": "Organization",
+          "name": "Regional Price Calculator",
+          "logo": {"@type": "ImageObject","url": "https://regionalpricecalculator.com/favicon.ico"}
+        },
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "mainEntityOfPage": "https://regionalpricecalculator.com/blog/how-regional-price-calculator-works.html",
+        "image": "https://regionalpricecalculator.com/images/og-default.jpg"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem","position": 1,"name": "Home","item": "https://regionalpricecalculator.com/"},
+          {"@type": "ListItem","position": 2,"name": "Guides","item": "https://regionalpricecalculator.com/blog.html"},
+          {"@type": "ListItem","position": 3,"name": "How Regional Price Calculator Works","item": "https://regionalpricecalculator.com/blog/how-regional-price-calculator-works.html"}
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/modern-ui.css">
+</head>
+<body>
+  <div id="header-placeholder"></div>
+
+  <section class="ftco-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 rp-article">
+          <p class="mb-3"><small><a href="../index.html">Home</a> / <a href="../blog.html">Guides</a> / How It Works</small></p>
+          <h1>How Regional Price Calculator Works: Formula, Guardrails &amp; Exports</h1>
+          <p class="mb-4"><small><strong>Published:</strong> December 4, 2026 | <strong>Author:</strong> <span data-site-author-name>M.***Y</span> | <strong>Reading Time:</strong> 6 min</small></p>
+
+          <p class="lead">Regional Price Calculator turns one base price into suggested prices for 135+ countries—directly in your browser, with no sign-up and no data sent to a backend server. Here is exactly how each number is calculated.</p>
+
+          <p><img src="../images/blog-how-it-works.svg" alt="Four-step pipeline showing how Regional Price Calculator computes country prices" class="img-fluid rounded" loading="lazy"></p>
+
+          <h2>1. The Core Calculation Formula</h2>
+          <p>When you enter your home country, base price, and currency, the calculator scales your price using the economic ratio between each target country and your home market:</p>
+          <pre><code>Suggested Price = Base Price × (Target Country Wage / Home Country Wage)</code></pre>
+          <p>Under <strong>Advanced options</strong>, you can also switch between four calculation modes:</p>
+          <ul>
+            <li><strong>Minimum wage ratio (Default):</strong> Uses monthly full-time minimum wage benchmarks in USD across 135+ countries—ideal for consumer apps, games, and indie SaaS.</li>
+            <li><strong>Hybrid:</strong> Blends minimum wage ratio (40%), relative price level / PPP (30%), and GDP per capita (30%) where reference data is available.</li>
+            <li><strong>Price level only / GDP per capita only:</strong> Useful when benchmarking B2B or macro-level SaaS tiers.</li>
+          </ul>
+
+          <h2>2. Why We Apply a &plusmn;80% Guardrail by Default</h2>
+          <p>In the lowest-wage regions, an uncapped wage ratio on a $19.99 product could drop below $0.50—which barely covers payment processing fees and invites key reselling. To keep recommendations realistic, the calculator caps price differences at <strong>&plusmn;80%</strong> by default (so a $19.99 product floors at $4.00).</p>
+          <p>You can adjust that percentage limit anytime, or set hard <strong>Minimum</strong> and <strong>Maximum</strong> price floors under Advanced options.</p>
+
+          <h2>3. Smart Psychological Rounding</h2>
+          <p>Raw ratios produce awkward numbers like <code>$14.37</code> or <code>IDR 67,430</code>. Using the <strong>Price rounding</strong> selector:</p>
+          <ul>
+            <li><strong>Charm (.99 / .90):</strong> Snaps standard currencies (USD, EUR, GBP) to clean <code>.99</code> endings, while rounding high-denomination currencies (<code>IDR</code>, <code>VND</code>, <code>JPY</code>, <code>KRW</code>, <code>TRY</code>, <code>INR</code>) to natural local tiers (such as clean <code>100</code> or <code>1,000</code> increments) without pointless decimals.</li>
+            <li><strong>Clean Whole Numbers:</strong> Rounds to whole currency units (or clean <code>50</code>/<code>100</code>/<code>1,000</code> steps for zero-heavy currencies).</li>
+          </ul>
+
+          <h2>4. Live Exchange Rates &amp; Developer Exports</h2>
+          <p>Local currency equivalents are fetched live via public exchange-rate APIs (cached once per base currency per session). Once your table looks right, you can ship it immediately using four built-in tools:</p>
+          <ul>
+            <li><strong>Download CSV:</strong> Full spreadsheet of every country, suggested price, local currency, and percentage change.</li>
+            <li><strong>Stripe CSV:</strong> Formatted for Stripe Price bulk import (<code>product_id</code>, <code>currency</code>, <code>unit_amount</code> in cents or Stripe zero-decimal units).</li>
+            <li><strong>JSON Export:</strong> Clean ISO-country price map ready for Paddle, Lemon Squeezy, or custom billing scripts.</li>
+            <li><strong>Get Embed Snippet:</strong> Copy-pasteable TypeScript/JavaScript lookup object (<code>REGIONAL_PRICES</code> + <code>getLocalizedPrice(countryCode)</code>).</li>
+          </ul>
+
+          <h2>5. Optional Tools: Revenue Simulator &amp; Sustainability Mode</h2>
+          <p>Below the table, you can open the <strong>Revenue Simulator</strong> to estimate net revenue lift when emerging-market conversion improves, or enable <strong>Sustainability &amp; Fair Access Mode</strong> to inspect each country's Fair Access Score (0–100), Tier-1 green cross-subsidy pool, and regional grid carbon intensity.</p>
+
+          <div class="p-4 bg-light mb-4">
+            <h3>Try It With Your Own Price</h3>
+            <p class="mb-0">
+              <a href="../index.html#calculate-section"><strong>Open the Regional Price Calculator &rarr;</strong></a> &middot;
+              <a href="../about.html">Read our Data Methodology</a> &middot;
+              <a href="../api-docs.html">View API Docs</a>
+            </p>
+          </div>
+
+          <div class="about-author d-flex p-4 bg-light" data-site-author-card style="gap: 18px; align-items: center;"></div>
+        </div>
+
+        <div class="col-lg-4 sidebar">
+          <div class="sidebar-box">
+            <h3>Related Guides</h3>
+            <div class="block-21 mb-4 d-flex">
+              <div class="text">
+                <h3 class="heading"><a href="understanding-purchasing-power-parity.html">Understanding Purchasing Power Parity</a></h3>
+                <div class="meta"><div>Mar 30, 2026</div></div>
+              </div>
+            </div>
+            <div class="block-21 mb-4 d-flex">
+              <div class="text">
+                <h3 class="heading"><a href="sustainable-regional-pricing-esg.html">Sustainable Regional Pricing &amp; ESG</a></h3>
+                <div class="meta"><div>Dec 4, 2026</div></div>
+              </div>
+            </div>
+            <div class="block-21 mb-4 d-flex">
+              <div class="text">
+                <h3 class="heading"><a href="../about.html">About &amp; Data Methodology</a></h3>
+                <div class="meta"><div>Documentation</div></div>
+              </div>
+            </div>
+          </div>
+          <!-- Consent-gated Ad Container -->
+          <div class="sidebar-box rp-ad-slot--inactive" id="affiliate-banner-slot" data-rp-ad-slot>
+            <div class="text-center p-3 bg-light">
+              <p style="font-size: 0.72rem; color: #64748b; margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;">Sponsored</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+  <script src="../js/common-loader.js" defer></script>
+  <script src="../js/site-author.js" defer></script>
+</body>
+</html>

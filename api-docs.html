@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>API Documentation | Regional Price Calculator</title>
+	<meta name="description" content="API documentation for retrieving regional price recommendations and supported country wage data from Regional Price Calculator.">
+	<meta name="author" content="M.***Y">
+	<meta name="verify-admitad" content="c7a7d1aaae">
+	<link rel="canonical" href="https://regionalpricecalculator.com/api-docs.html">
+	<link rel="icon" href="favicon.svg" type="image/svg+xml">
+	<link rel="icon" href="favicon.ico" type="image/x-icon">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap">
+	<link rel="stylesheet" href="css/style.css">
+	<link rel="stylesheet" href="css/modern-ui.css">
+</head>
+<body>
+	<div id="header-placeholder"></div>
+
+	<main>
+		<section class="rp-page-head">
+			<div class="container">
+				<div class="rp-doc">
+					<span class="rp-eyebrow">Developer Reference</span>
+					<h1>Regional Price Calculator API</h1>
+					<p class="rp-lede">Integrate country-level regional price recommendations into your SaaS checkout, game store tooling, or internal pricing scripts.</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="page-section">
+			<div class="container">
+				<div class="rp-doc">
+					<h2>Overview</h2>
+					<p>The Regional Price Calculator API provides programmatic access to our 130+ country dataset and calculation modes (<code>wage</code>, <code>hybrid</code>, <code>ppp</code>, and <code>gdp</code>) so you can generate localized pricing tables without manual spreadsheet work.</p>
+
+					<div class="rp-card mb-4">
+						<h3 style="margin-bottom:6px;">Early Access &amp; Authentication</h3>
+						<p class="mb-2">Production API keys are issued on request while we expand endpoint capacity. Send your use case and expected request volume to <a href="mailto:regionalprice@zohomail.eu">regionalprice@zohomail.eu</a> or via the <a href="index.html#contact-section">contact form</a>.</p>
+						<p class="mb-0" style="font-size:0.9rem;">Include your key in the <code>Authorization: Bearer YOUR_API_KEY</code> header.</p>
+					</div>
+
+					<h2>Endpoints</h2>
+
+					<h3>1. List Supported Countries</h3>
+					<p>Returns all supported countries, ISO codes, and local currency codes.</p>
+					<pre><code>GET https://api.regionalpricecalculator.com/v1/countries
+Authorization: Bearer YOUR_API_KEY</code></pre>
+
+					<pre><code>{
+  "count": 135,
+  "countries": [
+    { "country": "USA", "name": "United States", "iso": "us", "currency": "USD" },
+    { "country": "Indonesia", "name": "Indonesia", "iso": "id", "currency": "IDR" },
+    { "country": "Brazil", "name": "Brazil", "iso": "br", "currency": "BRL" }
+  ]
+}</code></pre>
+
+					<h3>2. Calculate Regional Prices</h3>
+					<p>Generates suggested prices for every supported market from a single home-country base price.</p>
+					<pre><code>POST https://api.regionalpricecalculator.com/v1/calculate
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY
+
+{
+  "price": 19.99,
+  "currency": "USD",
+  "country": "USA",
+  "mode": "wage",
+  "limit_percent": 80,
+  "rounding": "charm"
+}</code></pre>
+
+					<div class="table-responsive my-4">
+						<table class="table">
+							<thead>
+								<tr>
+									<th>Parameter</th>
+									<th>Type</th>
+									<th>Default</th>
+									<th>Description</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td><code>price</code></td>
+									<td>number</td>
+									<td>required</td>
+									<td>Your base product price in the selected currency.</td>
+								</tr>
+								<tr>
+									<td><code>currency</code></td>
+									<td>string</td>
+									<td><code>USD</code></td>
+									<td>ISO 4217 currency code (e.g. <code>USD</code>, <code>EUR</code>, <code>GBP</code>, <code>IDR</code>).</td>
+								</tr>
+								<tr>
+									<td><code>country</code></td>
+									<td>string</td>
+									<td><code>USA</code></td>
+									<td>Reference home country for relative scaling.</td>
+								</tr>
+								<tr>
+									<td><code>mode</code></td>
+									<td>string</td>
+									<td><code>wage</code></td>
+									<td>Calculation method: <code>wage</code>, <code>hybrid</code>, <code>ppp</code>, or <code>gdp</code>.</td>
+								</tr>
+								<tr>
+									<td><code>limit_percent</code></td>
+									<td>number</td>
+									<td><code>80</code></td>
+									<td>Maximum percentage deviation (&plusmn;%) from your base price.</td>
+								</tr>
+								<tr>
+									<td><code>rounding</code></td>
+									<td>string</td>
+									<td><code>none</code></td>
+									<td><code>none</code>, <code>nearest</code>, <code>down</code>, <code>up</code>, or <code>charm</code> (x.99).</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+
+					<h3>Sample Response</h3>
+					<pre><code>{
+  "base": { "price": 19.99, "currency": "USD", "country": "USA" },
+  "mode": "wage",
+  "results": [
+    { "country": "Indonesia", "iso": "id", "suggested_price": 4.00, "local_currency": "IDR", "change_percent": -80.0 },
+    { "country": "Brazil", "iso": "br", "suggested_price": 4.29, "local_currency": "BRL", "change_percent": -78.5 },
+    { "country": "Turkey", "iso": "tr", "suggested_price": 7.98, "local_currency": "TRY", "change_percent": -60.1 },
+    { "country": "Germany", "iso": "de", "suggested_price": 29.24, "local_currency": "EUR", "change_percent": 46.3 }
+  ]
+}</code></pre>
+
+					<h2>Need Custom Integration or Bulk Exports?</h2>
+					<p>If you need a one-off CSV/JSON export for Steam, Roblox, App Store, Google Play, or Stripe, you can also use our <a href="index.html#calculate-section">free web calculator</a> or <a href="index.html#contact-section">request an API key</a>.</p>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<div id="footer-placeholder"></div>
+	<script src="js/common-loader.js" defer></script>
+</body>
+</html>

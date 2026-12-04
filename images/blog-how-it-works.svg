@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+  <title id="title">How Regional Price Calculator Works</title>
+  <desc id="desc">Four-step pipeline diagram: Base price input, wage and PPP scaling with 80 percent guardrail, smart currency rounding, and live FX plus Stripe and CSV exports.</desc>
+  <rect width="1200" height="630" rx="24" fill="#f6f8fa"/>
+  <rect x="40" y="40" width="1120" height="550" rx="18" fill="#ffffff" stroke="#e4e7ec" stroke-width="2"/>
+  <text x="80" y="98" fill="#101828" font-family="Poppins, Arial, sans-serif" font-size="28" font-weight="700">Inside RegionalPrice: How Every Country Price Is Calculated</text>
+  <text x="80" y="132" fill="#667085" font-family="Roboto, Arial, sans-serif" font-size="18">100% client-side calculation across 135+ countries with live FX &amp; developer-ready exports</text>
+  <!-- Step 1 -->
+  <rect x="80" y="185" width="230" height="320" rx="14" fill="#f6f8fa" stroke="#d0d5dd" stroke-width="2"/>
+  <text x="104" y="228" fill="#667085" font-family="Poppins, Arial, sans-serif" font-size="13" font-weight="700">STEP 1 · INPUT</text>
+  <text x="104" y="264" fill="#101828" font-family="Poppins, Arial, sans-serif" font-size="22" font-weight="700">Base Price</text>
+  <text x="104" y="308" fill="#344054" font-family="Roboto, Arial, sans-serif" font-size="16">Country: USA</text>
+  <text x="104" y="338" fill="#344054" font-family="Roboto, Arial, sans-serif" font-size="16">Price: $19.99</text>
+  <text x="104" y="368" fill="#344054" font-family="Roboto, Arial, sans-serif" font-size="16">Mode: Wage / Hybrid</text>
+  <!-- Step 2 -->
+  <rect x="350" y="185" width="230" height="320" rx="14" fill="#f6f8fa" stroke="#d0d5dd" stroke-width="2"/>
+  <text x="374" y="228" fill="#667085" font-family="Poppins, Arial, sans-serif" font-size="13" font-weight="700">STEP 2 · RATIO + CAP</text>
+  <text x="374" y="264" fill="#101828" font-family="Poppins, Arial, sans-serif" font-size="22" font-weight="700">Scale &amp; Cap</text>
+  <text x="374" y="308" fill="#344054" font-family="Roboto, Arial, sans-serif" font-size="16">Target / Home Wage</text>
+  <text x="374" y="338" fill="#067647" font-family="Roboto, Arial, sans-serif" font-size="16">±80% Guardrail</text>
+  <text x="374" y="368" fill="#344054" font-family="Roboto, Arial, sans-serif" font-size="16">Optional Min / Max</text>
+  <!-- Step 3 -->
+  <rect x="620" y="185" width="230" height="320" rx="14" fill="#f6f8fa" stroke="#d0d5dd" stroke-width="2"/>
+  <text x="644" y="228" fill="#667085" font-family="Poppins, Arial, sans-serif" font-size="13" font-weight="700">STEP 3 · FX + ROUND</text>
+  <text x="644" y="264" fill="#101828" font-family="Poppins, Arial, sans-serif" font-size="22" font-weight="700">Smart Round</text>
+  <text x="644" y="308" fill="#344054" font-family="Roboto, Arial, sans-serif" font-size="16">Live FX Conversion</text>
+  <text x="644" y="338" fill="#344054" font-family="Roboto, Arial, sans-serif" font-size="16">USD/EUR: .99</text>
+  <text x="644" y="368" fill="#344054" font-family="Roboto, Arial, sans-serif" font-size="16">IDR/JPY: Clean 100s</text>
+  <!-- Step 4 -->
+  <rect x="890" y="185" width="230" height="320" rx="14" fill="#0f172a"/>
+  <text x="914" y="228" fill="#94a3b8" font-family="Poppins, Arial, sans-serif" font-size="13" font-weight="700">STEP 4 · SHIP</text>
+  <text x="914" y="264" fill="#ffffff" font-family="Poppins, Arial, sans-serif" font-size="22" font-weight="700">Export &amp; Run</text>
+  <text x="914" y="308" fill="#cbd5e1" font-family="Roboto, Arial, sans-serif" font-size="16">Stripe Bulk CSV</text>
+  <text x="914" y="338" fill="#cbd5e1" font-family="Roboto, Arial, sans-serif" font-size="16">Paddle / LS JSON</text>
+  <text x="914" y="368" fill="#34d399" font-family="Roboto, Arial, sans-serif" font-size="16">JS / TS Code Snippet</text>
+</svg>

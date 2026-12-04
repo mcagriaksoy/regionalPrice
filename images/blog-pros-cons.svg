@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+  <title id="title">Pros and Cons of Regional Pricing</title>
+  <desc id="desc">Minimalist editorial comparison showing revenue expansion vs price arbitrage trade-offs in global regional pricing.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="accentGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="accentCoral" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" rx="28" fill="url(#bg)"/>
+  <g opacity="0.12" stroke="#94a3b8" stroke-width="1">
+    <line x1="0" y1="126" x2="1200" y2="126"/>
+    <line x1="0" y1="252" x2="1200" y2="252"/>
+    <line x1="0" y1="378" x2="1200" y2="378"/>
+    <line x1="0" y1="504" x2="1200" y2="504"/>
+    <line x1="240" y1="0" x2="240" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="960" y1="0" x2="960" y2="630"/>
+  </g>
+  <!-- Left Card: Pros -->
+  <rect x="80" y="95" width="490" height="440" rx="22" fill="#111c30" stroke="#10b981" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="112" y="130" width="120" height="34" rx="17" fill="url(#accentGreen)" fill-opacity="0.2"/>
+  <text x="172" y="152" text-anchor="middle" fill="#34d399" font-family="Poppins, Arial, sans-serif" font-size="15" font-weight="700">BENEFITS</text>
+  <text x="112" y="205" fill="#f8fafc" font-family="Poppins, Arial, sans-serif" font-size="26" font-weight="700">Higher Global Volume</text>
+  <g transform="translate(112, 240)">
+    <rect x="0" y="120" width="58" height="90" rx="10" fill="#1e3a5f"/>
+    <rect x="80" y="85" width="58" height="125" rx="10" fill="#2563eb"/>
+    <rect x="160" y="45" width="58" height="165" rx="10" fill="#10b981"/>
+    <rect x="240" y="10" width="58" height="200" rx="10" fill="url(#accentGreen)"/>
+    <text x="29" y="236" text-anchor="middle" fill="#94a3b8" font-family="Roboto, Arial, sans-serif" font-size="13">US</text>
+    <text x="109" y="236" text-anchor="middle" fill="#94a3b8" font-family="Roboto, Arial, sans-serif" font-size="13">BR</text>
+    <text x="189" y="236" text-anchor="middle" fill="#94a3b8" font-family="Roboto, Arial, sans-serif" font-size="13">TR</text>
+    <text x="269" y="236" text-anchor="middle" fill="#94a3b8" font-family="Roboto, Arial, sans-serif" font-size="13">IN</text>
+  </g>
+  <circle cx="485" cy="155" r="26" fill="#10b981" fill-opacity="0.18"/>
+  <path d="M473 155 l8 8 l16 -16" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right Card: Risks -->
+  <rect x="630" y="95" width="490" height="440" rx="22" fill="#111c30" stroke="#ef4444" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="662" y="130" width="135" height="34" rx="17" fill="url(#accentCoral)" fill-opacity="0.2"/>
+  <text x="729" y="152" text-anchor="middle" fill="#fb923c" font-family="Poppins, Arial, sans-serif" font-size="15" font-weight="700">TRADE-OFFS</text>
+  <text x="662" y="205" fill="#f8fafc" font-family="Poppins, Arial, sans-serif" font-size="26" font-weight="700">Arbitrage &amp; Margin Guard</text>
+  <g transform="translate(662, 245)">
+    <rect x="0" y="0" width="420" height="58" rx="14" fill="#1e293b"/>
+    <circle cx="28" cy="29" r="8" fill="#fb923c"/>
+    <text x="50" y="34" fill="#e2e8f0" font-family="Roboto, Arial, sans-serif" font-size="17">VPN &amp; Cross-Region Key Reselling</text>
+    <rect x="0" y="78" width="420" height="58" rx="14" fill="#1e293b"/>
+    <circle cx="28" cy="107" r="8" fill="#fb923c"/>
+    <text x="50" y="112" fill="#e2e8f0" font-family="Roboto, Arial, sans-serif" font-size="17">FX Volatility &amp; Manual Price Updates</text>
+    <rect x="0" y="156" width="420" height="58" rx="14" fill="#1e293b"/>
+    <circle cx="28" cy="185" r="8" fill="#34d399"/>
+    <text x="50" y="190" fill="#e2e8f0" font-family="Roboto, Arial, sans-serif" font-size="17">Solution: Floor Caps + Payment Region Lock</text>
+  </g>
+  <circle cx="1035" cy="155" r="26" fill="#ef4444" fill-opacity="0.18"/>
+  <path d="M1035 141 v16 M1035 166 v2" fill="none" stroke="#fb923c" stroke-width="4" stroke-linecap="round"/>
+</svg>

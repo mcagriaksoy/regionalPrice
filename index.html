@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Regional Price Calculator (2026) – Steam, Roblox, App Store &amp; SaaS PPP</title>
+	<meta name="description"
+		content="Free regional price calculator for 130+ countries. Get suggested prices for Steam, Roblox, App Store, Google Play and SaaS based on local wages, with live exchange rates and CSV export.">
+	<meta name="author" content="M.***Y">
+	<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+	<meta name="theme-color" content="#ffffff">
+	<meta name="a6f3068bb804a79c9dd32d0c309062422817dede" content="a6f3068bb804a79c9dd32d0c309062422817dede">
+	<meta name="yandex-verification" content="39e8d4bd836c3cf3">
+	<meta name="google-site-verification" content="PK0krsicEaxlYjqWibiS43BYHNlm-bBjRV2qogUK6kg">
+	<meta name="verify-admitad" content="c7a7d1aaae">
+
+	<link rel="canonical" href="https://regionalpricecalculator.com/">
+	<link rel="icon" href="favicon.svg" type="image/svg+xml">
+	<link rel="icon" href="favicon.ico" type="image/x-icon">
+	<link rel="apple-touch-icon" href="favicon.ico">
+
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Regional Price Calculator">
+	<meta property="og:url" content="https://regionalpricecalculator.com/">
+	<meta property="og:title" content="Regional Price Calculator – fair prices for every country">
+	<meta property="og:description"
+		content="Enter your price and see suggested prices for 130+ countries based on local wages. Free CSV export and shareable links.">
+	<meta property="og:image" content="https://regionalpricecalculator.com/images/og-default.jpg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Regional Price Calculator – fair prices for every country">
+	<meta name="twitter:description"
+		content="Suggested prices for 130+ countries based on local wages. Free CSV export and shareable links.">
+	<meta name="twitter:image" content="https://regionalpricecalculator.com/images/og-default.jpg">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet"
+		href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap">
+	<link rel="stylesheet" href="css/style.css">
+	<link rel="stylesheet" href="css/modern-ui.css">
+
+	<script>window.RP_ANALYTICS_ID = 'G-0GPLWP4J43';</script>
+
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@graph": [
+			{
+				"@type": "Organization",
+				"@id": "https://regionalpricecalculator.com/#organization",
+				"name": "Regional Price Calculator",
+				"url": "https://regionalpricecalculator.com/",
+				"logo": "https://regionalpricecalculator.com/favicon.ico",
+				"founder": { "@type": "Person", "name": "M.***Y" }
+			},
+			{
+				"@type": "WebSite",
+				"@id": "https://regionalpricecalculator.com/#website",
+				"url": "https://regionalpricecalculator.com/",
+				"name": "Regional Price Calculator",
+				"publisher": { "@id": "https://regionalpricecalculator.com/#organization" },
+				"inLanguage": "en"
+			},
+			{
+				"@type": "SoftwareApplication",
+				"name": "Regional Price Calculator",
+				"applicationCategory": "BusinessApplication",
+				"operatingSystem": "Web",
+				"url": "https://regionalpricecalculator.com/",
+				"description": "Free regional pricing calculator for apps, games, SaaS and digital products, based on local minimum wages and exchange rates.",
+				"offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+				"publisher": { "@id": "https://regionalpricecalculator.com/#organization" }
+			},
+			{
+				"@type": "FAQPage",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"name": "What is regional pricing and why is it important?",
+						"acceptedAnswer": { "@type": "Answer", "text": "Regional pricing adjusts a product's price by country based on local purchasing power and market conditions. It can improve conversion and accessibility in lower-income markets without lowering prices elsewhere." }
+					},
+					{
+						"@type": "Question",
+						"name": "How does the Regional Price Calculator work?",
+						"acceptedAnswer": { "@type": "Answer", "text": "You enter your country, price and currency. The calculator scales your price by the ratio of local minimum wages, limits the difference to a configurable range, and shows the result for every country with live exchange rates." }
+					},
+					{
+						"@type": "Question",
+						"name": "Which platforms can use these regional prices?",
+						"acceptedAnswer": { "@type": "Answer", "text": "The suggestions work as a starting point for Steam, Roblox, Apple App Store, Google Play, Epic Games Store and SaaS billing tools such as Stripe, Paddle or Lemon Squeezy." }
+					},
+					{
+						"@type": "Question",
+						"name": "Can I export the suggested prices?",
+						"acceptedAnswer": { "@type": "Answer", "text": "Yes. After calculating, download all countries as a CSV file or copy a link that reopens the same calculation." }
+					}
+				]
+			}
+		]
+	}
+	</script>
+</head>
+
+<body id="top">
+	<div id="header-placeholder"></div>
+
+	<main>
+		<section class="rp-hero" id="calculate-section">
+			<div class="container">
+				<div class="rp-hero__copy">
+					<span class="rp-eyebrow">Regional price calculator</span>
+					<h1>What should your app, game or subscription cost in every country?</h1>
+					<p class="rp-lede">Enter one price. Get a suggested price for 130+ countries based on local minimum
+						wages, with live exchange rates, CSV export and a link you can share.</p>
+					<figure class="rp-sketch-diagram" aria-label="How regional pricing works in 3 steps">
+						<svg viewBox="0 0 880 128" width="880" height="128" role="img"
+							aria-labelledby="rp-sketch-title">
+							<title id="rp-sketch-title">Flat global pricing vs regional pricing scaled by local wages
+							</title>
+							<!-- Panel 1: Flat price -->
+							<rect x="1" y="6" width="268" height="120" rx="10" fill="#ffffff" stroke="#e4e7ec"
+								stroke-width="1.5" />
+							<text x="16" y="27" fill="#101828" font-family="Poppins, sans-serif" font-size="12"
+								font-weight="600">1. Flat $19.99 everywhere</text>
+							<!-- Stick figure 1 (US - easy) -->
+							<circle cx="42" cy="54" r="9" fill="none" stroke="#101828" stroke-width="1.8" />
+							<path d="M39 56 Q42 59 45 56" fill="none" stroke="#101828" stroke-width="1.4"
+								stroke-linecap="round" />
+							<line x1="42" y1="63" x2="42" y2="86" stroke="#101828" stroke-width="1.8"
+								stroke-linecap="round" />
+							<path d="M30 72 L42 68 L54 72" fill="none" stroke="#101828" stroke-width="1.8"
+								stroke-linecap="round" />
+							<path d="M33 102 L42 86 L51 102" fill="none" stroke="#101828" stroke-width="1.8"
+								stroke-linecap="round" />
+							<text x="64" y="64" fill="#344054" font-family="Roboto, sans-serif" font-size="11.5">US:
+								~1.5 hrs work</text>
+							<path d="M180 57 l4 4 l8 -8" fill="none" stroke="#067647" stroke-width="2"
+								stroke-linecap="round" stroke-linejoin="round" />
+							<!-- Stick figure 2 (ID/BR - too high) -->
+							<circle cx="42" cy="54" r="0" fill="none" />
+							<text x="64" y="92" fill="#b42318" font-family="Roboto, sans-serif" font-size="11.5">ID /
+								BR: ~2 days work</text>
+							<path d="M181 84 l7 7 m0 -7 l-7 7" fill="none" stroke="#b42318" stroke-width="2"
+								stroke-linecap="round" />
+
+							<!-- Arrow 1 -->
+							<path d="M277 64 Q290 56 303 64" fill="none" stroke="#667085" stroke-width="1.8"
+								stroke-linecap="round" />
+							<path d="M298 59 L304 64 L298 69" fill="none" stroke="#667085" stroke-width="1.8"
+								stroke-linecap="round" stroke-linejoin="round" />
+
+							<!-- Panel 2: Scale by local wage -->
+							<rect x="312" y="6" width="256" height="120" rx="10" fill="#ffffff" stroke="#e4e7ec"
+								stroke-width="1.5" />
+							<text x="328" y="27" fill="#101828" font-family="Poppins, sans-serif" font-size="12"
+								font-weight="600">2. Scale by local wage</text>
+							<!-- Simple hand-drawn balance scale -->
+							<line x1="440" y1="45" x2="440" y2="82" stroke="#101828" stroke-width="1.8"
+								stroke-linecap="round" />
+							<line x1="422" y1="82" x2="458" y2="82" stroke="#101828" stroke-width="1.8"
+								stroke-linecap="round" />
+							<line x1="406" y1="53" x2="474" y2="61" stroke="#101828" stroke-width="1.8"
+								stroke-linecap="round" />
+							<path d="M398 68 Q406 74 414 68 Z" fill="none" stroke="#101828" stroke-width="1.6" />
+							<line x1="406" y1="53" x2="406" y2="68" stroke="#667085" stroke-width="1.3" />
+							<path d="M466 76 Q474 82 482 76 Z" fill="none" stroke="#101828" stroke-width="1.6" />
+							<line x1="474" y1="61" x2="474" y2="76" stroke="#667085" stroke-width="1.3" />
+							<text x="440" y="104" text-anchor="middle" fill="#667085" font-family="Roboto, sans-serif"
+								font-size="11.5">Wage &amp; PPP ratio (&plusmn;80% cap)</text>
+
+							<!-- Arrow 2 -->
+							<path d="M577 64 Q590 56 603 64" fill="none" stroke="#667085" stroke-width="1.8"
+								stroke-linecap="round" />
+							<path d="M598 59 L604 64 L598 69" fill="none" stroke="#667085" stroke-width="1.8"
+								stroke-linecap="round" stroke-linejoin="round" />
+
+							<!-- Panel 3: Fair local price -->
+							<rect x="612" y="6" width="267" height="120" rx="10" fill="#ffffff" stroke="#e4e7ec"
+								stroke-width="1.5" />
+							<text x="628" y="27" fill="#101828" font-family="Poppins, sans-serif" font-size="12"
+								font-weight="600">3. Fair local price &rarr; both buy</text>
+							<!-- Stick figure A -->
+							<circle cx="642" cy="54" r="9" fill="none" stroke="#101828" stroke-width="1.8" />
+							<path d="M639 56 Q642 59 645 56" fill="none" stroke="#101828" stroke-width="1.4"
+								stroke-linecap="round" />
+							<line x1="642" y1="63" x2="642" y2="86" stroke="#101828" stroke-width="1.8"
+								stroke-linecap="round" />
+							<path d="M630 72 L642 68 L654 62" fill="none" stroke="#101828" stroke-width="1.8"
+								stroke-linecap="round" />
+							<path d="M633 102 L642 86 L651 102" fill="none" stroke="#101828" stroke-width="1.8"
+								stroke-linecap="round" />
+							<!-- Stick figure B -->
+							<circle cx="678" cy="54" r="9" fill="none" stroke="#101828" stroke-width="1.8" />
+							<path d="M675 56 Q678 59 681 56" fill="none" stroke="#101828" stroke-width="1.4"
+								stroke-linecap="round" />
+							<line x1="678" y1="63" x2="678" y2="86" stroke="#101828" stroke-width="1.8"
+								stroke-linecap="round" />
+							<path d="M666 62 L678 68 L690 72" fill="none" stroke="#101828" stroke-width="1.8"
+								stroke-linecap="round" />
+							<path d="M669 102 L678 86 L687 102" fill="none" stroke="#101828" stroke-width="1.8"
+								stroke-linecap="round" />
+							<text x="704" y="64" fill="#067647" font-family="Roboto, sans-serif" font-size="11.5"
+								font-weight="500">US: $19.99</text>
+							<text x="704" y="90" fill="#067647" font-family="Roboto, sans-serif" font-size="11.5"
+								font-weight="500">ID: IDR 67,000</text>
+						</svg>
+					</figure>
+				</div>
+
+				<div class="rp-calc">
+					<form id="price-form" novalidate>
+						<div class="rp-calc__grid">
+							<div class="form-group rp-field--country">
+								<label for="home-country">Your country</label>
+								<select id="home-country" class="form-control" required></select>
+							</div>
+							<div class="form-group">
+								<label for="price">Your price</label>
+								<input type="number" inputmode="decimal" min="0" step="0.01" id="price"
+									class="form-control" placeholder="19.99" required>
+							</div>
+							<div class="form-group">
+								<label for="currency">Currency</label>
+								<select id="currency" class="form-control">
+									<option value="USD">USD</option>
+									<option value="EUR">EUR</option>
+									<option value="GBP">GBP</option>
+									<option value="TRY">TRY</option>
+									<option value="BRL">BRL</option>
+									<option value="INR">INR</option>
+									<option value="IDR">IDR</option>
+									<option value="PHP">PHP</option>
+									<option value="JPY">JPY</option>
+									<option value="CAD">CAD</option>
+									<option value="AUD">AUD</option>
+								</select>
+							</div>
+							<div class="rp-field--submit">
+								<button type="submit" id="calculate-btn" class="rp-btn">Calculate</button>
+							</div>
+						</div>
+						<p class="rp-error" id="form-error" role="alert"></p>
+
+						<div class="rp-presets" style="justify-content:space-between;">
+							<div class="d-flex flex-wrap align-items-center" style="gap:8px;">
+								<span class="rp-presets__label">Try an example:</span>
+								<button type="button" class="rp-chip rp-preset" data-price="19.99" data-currency="USD"
+									data-country="USA">Steam game $19.99</button>
+								<button type="button" class="rp-chip rp-preset" data-price="4.99" data-currency="USD"
+									data-country="USA">Roblox pass $4.99</button>
+								<button type="button" class="rp-chip rp-preset" data-price="29" data-currency="USD"
+									data-country="USA">SaaS $29/mo</button>
+								<button type="button" class="rp-chip rp-preset" data-price="9.99" data-currency="EUR"
+									data-country="Germany">App &euro;9.99</button>
+								<button type="button" class="rp-chip rp-preset" data-price="150000" data-currency="IDR"
+									data-country="Indonesia">Indonesia IDR 150,000</button>
+							</div>
+							<div class="rp-rounding-inline">
+								<label for="rounding" style="margin:0;white-space:nowrap;">Price rounding:</label>
+								<select id="rounding" class="form-control"
+									style="min-height:36px;padding:4px 30px 4px 10px;font-size:0.86rem;width:auto;">
+									<option value="none">None (Exact)</option>
+									<option value="charm">Charm (.99 / .90)</option>
+									<option value="nearest">Clean Whole Numbers</option>
+								</select>
+							</div>
+						</div>
+
+						<details class="rp-advanced">
+							<summary>Advanced options</summary>
+							<div class="rp-advanced__grid">
+								<div>
+									<label for="calculation-mode">Method</label>
+									<select id="calculation-mode" class="form-control">
+										<option value="wage">Minimum wage ratio</option>
+										<option value="hybrid">Hybrid (wage + price level + GDP)</option>
+										<option value="ppp">Price level only</option>
+										<option value="gdp">GDP per capita only</option>
+									</select>
+									<p class="rp-hint">Price-level and GDP data cover a few markets only; other
+										countries use the wage ratio.</p>
+								</div>
+								<div>
+									<label for="limit-percent">Max difference from your price (%)</label>
+									<input type="number" id="limit-percent" class="form-control" min="1" max="99"
+										value="80">
+								</div>
+								<div>
+									<label for="min-price">Minimum price</label>
+									<input type="number" id="min-price" class="form-control" min="0" step="0.01"
+										placeholder="None">
+								</div>
+								<div>
+									<label for="max-price">Maximum price</label>
+									<input type="number" id="max-price" class="form-control" min="0" step="0.01"
+										placeholder="None">
+								</div>
+								<div>
+									<label class="rp-check" for="enable-capping"><input type="checkbox"
+											id="enable-capping" checked> Limit the price difference</label>
+								</div>
+							</div>
+						</details>
+						<details class="rp-advanced" id="rp-sustainability-panel">
+							<summary>Sustainability &amp; Fair Access Mode</summary>
+							<div class="rp-sust-controls">
+								<div>
+									<label class="rp-check" for="sustainability-mode">
+										<input type="checkbox" id="sustainability-mode">
+										Enable Sustainability &amp; Fair Access Mode
+									</label>
+									<p class="rp-hint">Shows Fair Access Score (0–100), Tier-1 green cross-subsidy, and
+										regional grid carbon intensity.</p>
+								</div>
+								<div>
+									<label for="green-contribution">Green &amp; Equity Contribution (Tier-1 markets
+										only)</label>
+									<div class="rp-range-row">
+										<input type="range" id="green-contribution" min="0" max="10" step="0.5"
+											value="2">
+										<span class="rp-range-val" id="green-contribution-val">2%</span>
+									</div>
+									<p class="rp-hint">Applied only to high-PPP markets to subsidize lower-PPP regions
+										or carbon removal.</p>
+								</div>
+							</div>
+						</details>
+					</form>
+
+					<p class="rp-note-example" id="example-note" hidden>This is a live example calculation. Enter your
+						own price and country above and press Calculate.</p>
+
+					<div id="result-table-container" class="d-none" aria-live="polite"></div>
+
+					<details class="rp-advanced" id="rp-sim-panel">
+						<summary>Why Regional Pricing? (Revenue Simulator)</summary>
+						<div class="rp-sim-box" id="rp-revenue-sim">
+							<div class="rp-sim-controls">
+								<div>
+									<label for="sim-traffic-share">Target Emerging Market Traffic Share</label>
+									<div class="rp-range-row">
+										<input type="range" id="sim-traffic-share" min="5" max="80" step="5" value="30">
+										<span class="rp-range-val" id="sim-traffic-share-val">30%</span>
+									</div>
+									<p class="rp-hint">Simulated on 10,000 monthly visitors (0.3% flat conversion vs.
+										1.8% PPP-adjusted).</p>
+								</div>
+								<div class="rp-sim-kpis">
+									<div class="rp-stat"><span class="rp-stat__label">Est. Net Revenue Lift</span><span
+											class="rp-stat__value rp-up" id="sim-lift">+0%</span></div>
+									<div class="rp-stat"><span class="rp-stat__label">Extra Paying Customers /
+											mo</span><span class="rp-stat__value" id="sim-customers">+0</span></div>
+								</div>
+							</div>
+							<div class="rp-sim-bars">
+								<div class="rp-sim-bar-row">
+									<div class="rp-sim-bar-head"><span>Flat Global Pricing (0.3% EM conv.)</span><strong
+											id="sim-flat-rev">$0</strong></div>
+									<div class="rp-sim-track">
+										<div class="rp-sim-fill rp-sim-fill--flat" id="sim-flat-bar" style="width:40%;">
+										</div>
+									</div>
+								</div>
+								<div class="rp-sim-bar-row">
+									<div class="rp-sim-bar-head"><span>PPP-Adjusted Pricing (1.8% EM
+											conv.)</span><strong id="sim-ppp-rev">$0</strong></div>
+									<div class="rp-sim-track">
+										<div class="rp-sim-fill rp-sim-fill--ppp" id="sim-ppp-bar" style="width:85%;">
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</details>
+				</div>
+
+				<div class="rp-presets mt-3" style="justify-content:flex-start;">
+					<span class="rp-presets__label">Popular markets:</span>
+					<a href="#calculate-section" class="rp-chip" data-focus-country="Indonesia">Indonesia (IDR)</a>
+					<a href="#calculate-section" class="rp-chip" data-focus-country="Philippines">Philippines (PHP)</a>
+					<a href="#calculate-section" class="rp-chip" data-focus-country="Brazil">Brazil (BRL)</a>
+					<a href="#calculate-section" class="rp-chip" data-focus-country="Vietnam">Vietnam (VND)</a>
+					<a href="#calculate-section" class="rp-chip" data-focus-country="India">India (INR)</a>
+					<a href="#calculate-section" class="rp-chip" data-focus-country="Turkey">Turkey (TRY)</a>
+					<a href="#calculate-section" class="rp-chip" data-focus-country="Thailand">Thailand (THB)</a>
+					<a href="#calculate-section" class="rp-chip" data-focus-country="United Kingdom">United Kingdom
+						(GBP)</a>
+				</div>
+			</div>
+		</section>
+
+		<div class="rp-ad-slot--inactive" data-rp-ad-slot aria-hidden="true"></div>
+
+		<section class="rp-section" id="about-section">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-6 mb-4 mb-lg-0">
+						<span class="rp-eyebrow">Methodology</span>
+						<h2 class="rp-h2">How the suggested prices are calculated</h2>
+						<p>A straight exchange-rate conversion keeps the same burden for nobody: the same $19.99 is a
+							few hours of work in one country and several days in another. This tool scales your price by
+							the ratio between the full-time minimum wage in each country and in yours.</p>
+						<p>The result is limited to &plusmn;80% of your price by default so suggestions stay realistic,
+							and you can change that, add a floor or ceiling, or round to a store-friendly ending.</p>
+						<figure class="rp-sketch-diagram mt-3" aria-label="Guardrails and rounding explanation">
+							<svg viewBox="0 0 520 112" width="520" height="112" role="img"
+								aria-labelledby="rp-mid-sketch-title" style="max-width:100%;">
+								<title id="rp-mid-sketch-title">How the 80 percent guardrail and local rounding keep
+									prices sustainable</title>
+								<rect x="1" y="4" width="518" height="104" rx="10" fill="#f6f8fa" stroke="#e4e7ec"
+									stroke-width="1.5" />
+								<!-- Stick figure pointing to board -->
+								<circle cx="38" cy="36" r="8" fill="none" stroke="#101828" stroke-width="1.7" />
+								<path d="M35 38 Q38 40.5 41 38" fill="none" stroke="#101828" stroke-width="1.3"
+									stroke-linecap="round" />
+								<line x1="38" y1="44" x2="38" y2="68" stroke="#101828" stroke-width="1.7"
+									stroke-linecap="round" />
+								<path d="M27 54 L38 50 L54 45" fill="none" stroke="#101828" stroke-width="1.7"
+									stroke-linecap="round" />
+								<path d="M30 84 L38 68 L46 84" fill="none" stroke="#101828" stroke-width="1.7"
+									stroke-linecap="round" />
+								<!-- Tip board -->
+								<text x="72" y="30" fill="#101828" font-family="Poppins, sans-serif" font-size="12"
+									font-weight="600">Why the &plusmn;80% cap &amp; rounding matter:</text>
+								<text x="72" y="52" fill="#b42318" font-family="Roboto, sans-serif"
+									font-size="11.5">&times; Raw ratio in lowest-wage regions can drop to $0.50 (hurts
+									store fees)</text>
+								<text x="72" y="72" fill="#067647" font-family="Roboto, sans-serif"
+									font-size="11.5">&check; Default &plusmn;80% cap keeps $19.99 &ge; $4.00 floor &amp;
+									protects margin</text>
+								<text x="72" y="92" fill="#344054" font-family="Roboto, sans-serif"
+									font-size="11.5">&rarr; Use Charm (.99) or IDR/VND zero-decimal rounding before
+									publishing</text>
+							</svg>
+						</figure>
+					</div>
+					<div class="col-lg-6">
+						<div class="rp-card">
+							<h3>What to keep in mind</h3>
+							<ul class="mb-0">
+								<li>Suggested prices are a starting point. Always compare them with the price tiers your
+									store actually offers.</li>
+								<li>Wage figures are monthly full-time minimum wages in USD. Newly added markets use
+									rounded estimates.</li>
+								<li>Local prices use live exchange rates and exclude VAT, sales tax and store fees.</li>
+								<li>Watch for cross-region arbitrage in the lowest-priced countries.</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="rp-section rp-section--alt" id="guides-section">
+			<div class="container">
+				<div class="d-flex flex-wrap justify-content-between align-items-end mb-4" style="gap:8px;">
+					<div>
+						<span class="rp-eyebrow">Guides</span>
+						<h2 class="rp-h2 mb-0">Platform pricing guides</h2>
+					</div>
+					<a href="blog.html" style="font-weight:600;">All guides &rarr;</a>
+				</div>
+				<div class="rp-grid-2">
+					<div class="rp-card">
+						<h3>Platforms</h3>
+						<ul class="rp-link-list">
+							<li><a href="blog/steam-regional-pricing-guide.html">Steam regional pricing guide</a></li>
+							<li><a href="blog/roblox-regional-pricing.html">Roblox regional pricing</a></li>
+							<li><a href="blog/google-play-pricing-strategy.html">Google Play pricing strategy</a></li>
+							<li><a href="blog/apple-app-store-regional-pricing-guide.html">Apple App Store regional
+									pricing</a></li>
+						</ul>
+					</div>
+					<div class="rp-card">
+						<h3>Strategy &amp; research</h3>
+						<ul class="rp-link-list">
+							<li><a href="blog/saas-regional-pricing-ppp-guide.html">SaaS regional pricing &amp; PPP</a>
+							</li>
+							<li><a href="blog/sustainable-regional-pricing-esg.html">Sustainable regional pricing &amp;
+									ESG</a></li>
+							<li><a href="blog/southeast-asia-latam-regional-pricing-guide.html">Southeast Asia &amp;
+									LATAM pricing</a></li>
+							<li><a href="blog/indonesia-regional-pricing-guide.html">Indonesia regional pricing
+									(IDR)</a></li>
+							<li><a href="blog/understanding-purchasing-power-parity.html">Understanding purchasing power
+									parity</a></li>
+							<li><a href="blog/how-regional-price-calculator-works.html">How Regional Price Calculator
+									works</a></li>
+							<li><a href="blog/case-studies-regional-pricing-success.html">Regional pricing case
+									studies</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="rp-section" id="faq-section">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-4 mb-3">
+						<span class="rp-eyebrow">FAQ</span>
+						<h2 class="rp-h2">Common questions</h2>
+					</div>
+					<div class="col-lg-8 rp-faq">
+						<details open>
+							<summary>What is regional pricing and why does it matter?</summary>
+							<p>Regional pricing adjusts a product's price by country based on local purchasing power and
+								market conditions. It can raise conversion and accessibility in lower-income markets
+								without lowering prices elsewhere.</p>
+						</details>
+						<details>
+							<summary>How does the calculator work?</summary>
+							<p>You enter your country, price and currency. The price is scaled by the ratio of local
+								minimum wages, limited to a configurable range, and shown for every country together
+								with the converted local price.</p>
+						</details>
+						<details>
+							<summary>Which platforms can I use the results for?</summary>
+							<p>Use them as a starting point for Steam, Roblox, Apple App Store, Google Play, Epic Games
+								Store and SaaS billing tools such as Stripe, Paddle or Lemon Squeezy.</p>
+						</details>
+						<details>
+							<summary>Can I export or share the results?</summary>
+							<p>Yes. Use <strong>Download CSV</strong> for a spreadsheet of every country, or
+								<strong>Copy share link</strong> to reopen the same calculation later or send it to a
+								teammate.
+							</p>
+						</details>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="rp-section rp-section--alt" id="country-directory">
+			<div class="container">
+				<span class="rp-eyebrow">Country Benchmarks</span>
+				<h2 class="rp-h2">Browse by country</h2>
+				<p class="mb-4" style="max-width:680px;">Dedicated regional pricing guides, wage multipliers, VAT/GST
+					notes, and $10–$99 SaaS tier benchmarks for 20 major markets.</p>
+				<div class="d-flex flex-wrap" style="gap:8px;">
+					<a class="rp-chip" href="pricing/indonesia.html">Indonesia (IDR)</a>
+					<a class="rp-chip" href="pricing/philippines.html">Philippines (PHP)</a>
+					<a class="rp-chip" href="pricing/brazil.html">Brazil (BRL)</a>
+					<a class="rp-chip" href="pricing/india.html">India (INR)</a>
+					<a class="rp-chip" href="pricing/vietnam.html">Vietnam (VND)</a>
+					<a class="rp-chip" href="pricing/turkey.html">Turkey (TRY)</a>
+					<a class="rp-chip" href="pricing/thailand.html">Thailand (THB)</a>
+					<a class="rp-chip" href="pricing/united-kingdom.html">United Kingdom (GBP)</a>
+					<a class="rp-chip" href="pricing/germany.html">Germany (EUR)</a>
+					<a class="rp-chip" href="pricing/france.html">France (EUR)</a>
+					<a class="rp-chip" href="pricing/japan.html">Japan (JPY)</a>
+					<a class="rp-chip" href="pricing/south-korea.html">South Korea (KRW)</a>
+					<a class="rp-chip" href="pricing/canada.html">Canada (CAD)</a>
+					<a class="rp-chip" href="pricing/australia.html">Australia (AUD)</a>
+					<a class="rp-chip" href="pricing/mexico.html">Mexico (MXN)</a>
+					<a class="rp-chip" href="pricing/poland.html">Poland (PLN)</a>
+					<a class="rp-chip" href="pricing/spain.html">Spain (EUR)</a>
+					<a class="rp-chip" href="pricing/malaysia.html">Malaysia (MYR)</a>
+					<a class="rp-chip" href="pricing/argentina.html">Argentina (ARS)</a>
+					<a class="rp-chip" href="pricing/netherlands.html">Netherlands (EUR)</a>
+				</div>
+			</div>
+		</section>
+
+		<section class="rp-section" id="contact-section">
+			<div class="container">
+				<div class="rp-contact-grid">
+					<div>
+						<span class="rp-eyebrow">Contact</span>
+						<h2 class="rp-h2">Questions, data fixes or a pricing review?</h2>
+						<p>Tell us about your product and the stores you sell in. We read every message.</p>
+						<p class="mb-2">Email: <a href="mailto:regionalprice@zohomail.eu">regionalprice@zohomail.eu</a>
+						</p>
+						<p class="mb-0">Looking for programmatic access? See the <a href="api-docs.html">API notes</a>.
+						</p>
+					</div>
+					<div class="rp-card">
+						<div class="rp-success" id="contact-success-popup">
+							<span>Thanks, your message was sent.</span>
+							<button type="button" id="contact-success-close" aria-label="Dismiss">&times;</button>
+						</div>
+						<form id="contact-form" action="https://formspree.io/f/xvganlll" method="POST">
+							<div class="rp-form-row">
+								<div class="form-group"><input type="text" name="name" class="form-control"
+										placeholder="Your name" aria-label="Your name" required></div>
+								<div class="form-group"><input type="email" name="email" class="form-control"
+										placeholder="Your email" aria-label="Your email" required></div>
+							</div>
+							<div class="rp-form-row">
+								<div class="form-group"><input type="text" name="company" class="form-control"
+										placeholder="Company (optional)" aria-label="Company"></div>
+								<div class="form-group"><input type="text" name="subject" class="form-control"
+										placeholder="Subject" aria-label="Subject" required></div>
+							</div>
+							<div class="form-group"><textarea name="message" rows="4" class="form-control"
+									placeholder="Message" aria-label="Message" required></textarea></div>
+							<div class="form-group">
+								<label for="contact-captcha">Quick check</label>
+								<div class="rp-captcha">
+									<span id="captcha-question"></span>
+									<input type="text" inputmode="numeric" id="contact-captcha" name="captcha"
+										class="form-control" placeholder="Answer" required>
+								</div>
+								<small id="captcha-error" style="color:#b42318;display:none;">That answer is not
+									correct. Please try again.</small>
+							</div>
+							<input type="hidden" name="_subject"
+								value="New contact submission from Regional Price Calculator">
+							<input type="hidden" name="_next" value="?contact=success">
+							<button type="submit" class="rp-btn">Send message</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<div id="footer-placeholder"></div>
+
+	<script src="js/data.js" defer></script>
+	<script src="js/sustainability.js" defer></script>
+	<script src="js/index.js" defer></script>
+	<script src="js/common-loader.js" defer></script>
+	<script src="js/contact.js" defer></script>
+</body>
+
+</html>
