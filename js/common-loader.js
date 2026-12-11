@@ -77,6 +77,7 @@
               '<h4>Company</h4>' +
               '<ul>' +
                 '<li><a href="' + prefix + 'about.html">About &amp; Methodology</a></li>' +
+                '<li><a href="' + prefix + 'sponsor.html">Sponsor / Partner</a></li>' +
                 '<li><a href="' + prefix + 'terms-and-conditions.html">Terms</a></li>' +
                 '<li><a href="' + prefix + 'privacy.html">Privacy</a></li>' +
                 '<li><a href="' + prefix + 'cookie-policy.html">Cookies</a></li>' +

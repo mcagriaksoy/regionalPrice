@@ -258,14 +258,27 @@
 								<button type="button" class="rp-chip rp-preset" data-price="150000" data-currency="IDR"
 									data-country="Indonesia">Indonesia IDR 150,000</button>
 							</div>
-							<div class="rp-rounding-inline">
-								<label for="rounding" style="margin:0;white-space:nowrap;">Price rounding:</label>
-								<select id="rounding" class="form-control"
-									style="min-height:36px;padding:4px 30px 4px 10px;font-size:0.86rem;width:auto;">
-									<option value="none">None (Exact)</option>
-									<option value="charm">Charm (.99 / .90)</option>
-									<option value="nearest">Clean Whole Numbers</option>
-								</select>
+							<div class="d-flex flex-wrap align-items-center" style="gap:12px;">
+								<div class="rp-rounding-inline">
+									<label for="platform-fee" style="margin:0;white-space:nowrap;">Store / Fee:</label>
+									<select id="platform-fee" class="form-control"
+										style="min-height:36px;padding:4px 30px 4px 10px;font-size:0.86rem;width:auto;">
+										<option value="0">None (Gross)</option>
+										<option value="0.30">Steam / App Store / Play (30%)</option>
+										<option value="0.15">Small Business Tier (15%)</option>
+										<option value="0.05">Paddle / Lemon Squeezy (~5%)</option>
+										<option value="0.03">Stripe (~3%)</option>
+									</select>
+								</div>
+								<div class="rp-rounding-inline">
+									<label for="rounding" style="margin:0;white-space:nowrap;">Price rounding:</label>
+									<select id="rounding" class="form-control"
+										style="min-height:36px;padding:4px 30px 4px 10px;font-size:0.86rem;width:auto;">
+										<option value="none">None (Exact)</option>
+										<option value="charm">Charm (.99 / .90)</option>
+										<option value="nearest">Clean Whole Numbers</option>
+									</select>
+								</div>
 							</div>
 						</div>
 
@@ -301,6 +314,10 @@
 								<div>
 									<label class="rp-check" for="enable-capping"><input type="checkbox"
 											id="enable-capping" checked> Limit the price difference</label>
+								</div>
+								<div>
+									<label class="rp-check" for="deduct-vat"><input type="checkbox"
+											id="deduct-vat"> Deduct est. local VAT/GST</label>
 								</div>
 							</div>
 						</details>

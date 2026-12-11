@@ -22,6 +22,17 @@
     'Russian Federation': 'Russia'
   };
 
+  var VAT_RATES = {
+    'Indonesia': 0.11, 'Philippines': 0.12, 'India': 0.18, 'UK': 0.20,
+    'Germany': 0.19, 'France': 0.20, 'Spain': 0.21, 'Netherlands': 0.21,
+    'Poland': 0.23, 'Turkey': 0.20, 'Japan': 0.10, 'South Korea': 0.10,
+    'Australia': 0.10, 'Vietnam': 0.10, 'Thailand': 0.07, 'Mexico': 0.16,
+    'Argentina': 0.21, 'Brazil': 0.10, 'Canada': 0.05, 'Malaysia': 0.08,
+    'Singapore': 0.09, 'Switzerland': 0.081, 'Norway': 0.25, 'Sweden': 0.25,
+    'Denmark': 0.25, 'Finland': 0.255, 'Ireland': 0.23, 'Belgium': 0.21,
+    'Austria': 0.20, 'Portugal': 0.23, 'Greece': 0.24, 'New Zealand': 0.15
+  };
+
   // Major markets are listed first when sorting by "popularity".
   var POPULAR = [
     'USA', 'UK', 'Germany', 'France', 'Japan', 'South Korea', 'Canada', 'Australia', 'Brazil', 'Mexico',
@@ -288,6 +299,26 @@
     return formatMoney(amt, row.currency);
   }
 
+  function computeNetPayout(row) {
+    var vat = state.deductVat ? (VAT_RATES[row.country] || 0) : 0;
+    var afterVat = vat > 0 ? row.price / (1 + vat) : row.price;
+    var net = afterVat * (1 - (state.platformFee || 0));
+    return { net: Math.round(net * 100) / 100, vatPct: Math.round(vat * 100) };
+  }
+
+  function formatWorkHours(row) {
+    if (!row.wage || row.wage <= 0) return '';
+    var usdFactor = state.currency === 'USD' ? 1 : (state.rates && state.rates.USD ? state.rates.USD : null);
+    if (!usdFactor) return '';
+    var priceUsd = row.price * usdFactor;
+    var hourlyUsd = row.wage / 160;
+    var hours = priceUsd / hourlyUsd;
+    if (hours >= 16) {
+      return '~' + (hours / 8).toFixed(1) + ' days work';
+    }
+    return '~' + hours.toFixed(1) + ' hrs work';
+  }
+
   function renderRows() {
     var tbody = document.getElementById('rp-tbody');
     var more = document.getElementById('rp-more');
@@ -298,9 +329,11 @@
     var searching = state.search.trim() !== '';
     var visible = searching ? rows : rows.slice(0, state.shown);
     var sustOn = Boolean(state.sustainable && state.sustainable.enabled);
+    var netOn = Boolean(state.platformFee > 0 || state.deductVat);
+    var colCount = 4 + (netOn ? 1 : 0) + (sustOn ? 2 : 0);
 
     if (!rows.length) {
-      tbody.innerHTML = '<tr><td colspan="' + (sustOn ? 6 : 4) + '" class="rp-empty">No country matches \u201c' + escapeHtml(state.search) + '\u201d.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="' + colCount + '" class="rp-empty">No country matches \u201c' + escapeHtml(state.search) + '\u201d.</td></tr>';
     } else {
       tbody.innerHTML = visible.map(function (row) {
         var change = formatChange(row.change);
@@ -309,9 +342,17 @@
           ? '<img class="rp-flag" src="https://flagcdn.com/w40/' + code + '.png" width="24" height="18" alt="" loading="lazy" decoding="async">'
           : '<span class="rp-flag"></span>';
         var isHome = row.country === state.homeCountry;
+        var workText = formatWorkHours(row);
+        var workLine = '<div class="rp-hint" data-work-hours="' + escapeHtml(row.country) + '" style="margin:2px 0 0;font-size:0.75rem;">' + escapeHtml(workText) + '</div>';
         var gridBadge = sustOn && row.sust
           ? '<div class="rp-sust-meta"><span class="rp-badge rp-grid-' + row.sust.grid.level + '" title="' + escapeHtml(row.sust.grid.note) + '">' + escapeHtml(row.sust.grid.label) + '</span></div>'
           : '';
+        var netCol = '';
+        if (netOn) {
+          var netData = computeNetPayout(row);
+          var vatNote = netData.vatPct > 0 ? '<div class="rp-hint" style="margin:0;font-size:0.72rem;">incl. -' + netData.vatPct + '% VAT</div>' : '';
+          netCol = '<td class="rp-num rp-price">' + escapeHtml(formatMoney(netData.net, state.currency)) + vatNote + '</td>';
+        }
         var sustCols = sustOn && row.sust
           ? '<td class="rp-num rp-price">' + escapeHtml(formatMoney(row.sust.adjustedPrice, state.currency)) +
               (row.sust.isTier1 && row.sust.greenDelta > 0 ? '<div class="rp-hint" style="margin:0;">+' + escapeHtml(formatMoney(row.sust.greenDelta, state.currency)) + '</div>' : '') + '</td>' +
@@ -321,8 +362,9 @@
           '<td><div class="rp-country">' + flag + '<div><div class="rp-country__name">' + escapeHtml(row.name) +
             (isHome ? ' <small>(your country)</small>' : '') + '</div>' +
             '<div class="rp-country__sub" data-local-sub="' + escapeHtml(row.country) + '">' + escapeHtml(localPriceText(row)) + '</div>' +
-            gridBadge + '</div></div></td>' +
+            workLine + gridBadge + '</div></div></td>' +
           '<td class="rp-num rp-price">' + escapeHtml(formatMoney(row.price, state.currency)) + '</td>' +
+          netCol +
           '<td class="rp-num rp-col-local" data-local="' + escapeHtml(row.country) + '">' + escapeHtml(localPriceText(row)) + '</td>' +
           '<td class="rp-num ' + change.cls + '">' + change.text + '</td>' +
           sustCols +
@@ -369,6 +411,11 @@
       var key = cells[i].getAttribute('data-local') || cells[i].getAttribute('data-local-sub');
       if (byCountry[key]) cells[i].textContent = localPriceText(byCountry[key]);
     }
+    var workCells = document.querySelectorAll('[data-work-hours]');
+    for (var j = 0; j < workCells.length; j++) {
+      var wk = workCells[j].getAttribute('data-work-hours');
+      if (byCountry[wk]) workCells[j].textContent = formatWorkHours(byCountry[wk]);
+    }
   }
 
   function median(values) {
@@ -406,6 +453,8 @@
         '</div>';
     }
 
+    var netOn = Boolean(state.platformFee > 0 || state.deductVat);
+    var netHeader = netOn ? '<th scope="col" class="rp-num">Net payout</th>' : '';
     var sustHeaders = sustOn
       ? '<th scope="col" class="rp-num">Sustainable (' + escapeHtml(state.currency) + ')</th><th scope="col" class="rp-num">Fair Access</th>'
       : '';
@@ -434,6 +483,7 @@
           '<thead><tr>' +
             '<th scope="col" data-sort="country"><button type="button">Country</button></th>' +
             '<th scope="col" class="rp-num" data-sort="price"><button type="button">Suggested (' + escapeHtml(state.currency) + ')</button></th>' +
+            netHeader +
             '<th scope="col" class="rp-num rp-col-local">Local price</th>' +
             '<th scope="col" class="rp-num" data-sort="change"><button type="button">Change</button></th>' +
             sustHeaders +
@@ -476,7 +526,9 @@
   function exportCsv() {
     if (!state) return;
     var sustOn = Boolean(state.sustainable && state.sustainable.enabled);
-    var header = ['Country', 'Suggested price', 'Currency', 'Change vs your price (%)', 'Local currency', 'Local price'];
+    var netOn = Boolean(state.platformFee > 0 || state.deductVat);
+    var header = ['Country', 'Suggested price', 'Currency', 'Change vs your price (%)', 'Local currency', 'Local price', 'Work Hours Equivalent'];
+    if (netOn) header.push('Net Payout');
     if (sustOn) {
       header.push('Adjusted Sustainable Price', 'Fair Access Score', 'Equity Label', 'Grid Carbon Intensity');
     }
@@ -485,8 +537,10 @@
       var localAmt = computeLocalAmount(row);
       var cols = [
         csvCell(row.name), row.price.toFixed(2), state.currency, row.change.toFixed(1),
-        row.currency, localAmt !== null ? localAmt.toFixed(ZERO_DECIMAL_CURRENCIES.indexOf(row.currency) !== -1 ? 0 : 2) : ''
+        row.currency, localAmt !== null ? localAmt.toFixed(ZERO_DECIMAL_CURRENCIES.indexOf(row.currency) !== -1 ? 0 : 2) : '',
+        csvCell(formatWorkHours(row))
       ];
+      if (netOn) cols.push(computeNetPayout(row).net.toFixed(2));
       if (sustOn && row.sust) {
         cols.push(row.sust.adjustedPrice.toFixed(2), row.sust.equity.score, csvCell(row.sust.equity.label), csvCell(row.sust.grid.label));
       }
@@ -739,14 +793,22 @@
 
     var sustEl = document.getElementById('sustainability-mode');
     var greenEl = document.getElementById('green-contribution');
+    var feeEl = document.getElementById('platform-fee');
+    var vatEl = document.getElementById('deduct-vat');
     var sustEnabled = Boolean(sustEl && sustEl.checked && typeof globalThis.RP_SUSTAINABILITY !== 'undefined');
     var greenPct = greenEl ? parseFloat(greenEl.value) : 2;
+    var platformFee = feeEl ? parseFloat(feeEl.value) || 0 : 0;
+    var deductVat = Boolean(vatEl && vatEl.checked);
+
+    var wageByCountry = {};
+    wageData.forEach(function (w) { wageByCountry[w.country] = w.wage; });
 
     var mappedRows = results.map(function (r) {
       var row = {
         country: r.country,
         name: displayName(r.country),
         price: r.price,
+        wage: wageByCountry[r.country] || 0,
         change: (r.price - price) / price * 100,
         capped: r.capped,
         currency: CURRENCY_BY_COUNTRY[r.country] || currency,
@@ -772,6 +834,8 @@
       currency: currency,
       homeCountry: homeCountry,
       rounding: roundingEl ? roundingEl.value : 'none',
+      platformFee: platformFee,
+      deductVat: deductVat,
       limit: cappingEl && !cappingEl.checked ? null : limit,
       modeLabel: modeEl ? modeEl.options[modeEl.selectedIndex].text : 'Minimum wage ratio',
       rows: mappedRows,
@@ -955,6 +1019,20 @@
     var simSlider = document.getElementById('sim-traffic-share');
     if (simSlider) {
       simSlider.addEventListener('input', updateRevenueSimulator);
+    }
+
+    var feeSelect = document.getElementById('platform-fee');
+    if (feeSelect) {
+      feeSelect.addEventListener('change', function () {
+        runCalculation();
+      });
+    }
+
+    var vatCheckbox = document.getElementById('deduct-vat');
+    if (vatCheckbox) {
+      vatCheckbox.addEventListener('change', function () {
+        runCalculation();
+      });
     }
 
     runCalculation({ isExample: !hasUrlPrice });

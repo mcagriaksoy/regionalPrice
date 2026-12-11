@@ -43,6 +43,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://regionalpricecalculator.com/sponsor.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://regionalpricecalculator.com/blog/regional-price-importance.html</loc>
     <lastmod>2026-03-30</lastmod>
     <changefreq>monthly</changefreq>
