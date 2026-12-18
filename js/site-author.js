@@ -13,7 +13,7 @@
     var badge = document.createElement('div');
     badge.setAttribute('aria-hidden', 'true');
     badge.textContent = siteAuthor.initials;
-    badge.style.cssText = 'width:64px;height:64px;border-radius:50%;background:#0f172a;color:#ffffff;display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:0.04em;flex:0 0 64px;';
+    badge.style.cssText = 'width:64px;height:64px;border-radius:50%;background:#0f172a;color:#ffffff;display:flex;align-items:center;justify-content:center;font-family:Plus Jakarta Sans,sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:0.04em;flex:0 0 64px;';
     imgEl.parentNode.replaceChild(badge, imgEl);
   }
 
@@ -56,6 +56,7 @@
   }
 
   var ALL_GUIDES = [
+    { href: 'digital-vat-store-commissions-net-payout-guide.html', title: 'Digital VAT & Store Commissions Guide' },
     { href: 'how-regional-price-calculator-works.html', title: 'How Regional Price Calculator Works' },
     { href: 'sustainable-regional-pricing-esg.html', title: 'Sustainable Regional Pricing & ESG' },
     { href: 'indonesia-regional-pricing-guide.html', title: 'Indonesia Regional Pricing (IDR)' },
@@ -145,7 +146,7 @@
 
     document.querySelectorAll('[data-site-author-card]').forEach(function (card) {
       card.innerHTML =
-        '<div style="width:64px;height:64px;border-radius:50%;background:#0f172a;color:#ffffff;display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:1.1rem;flex:0 0 64px;" aria-hidden="true">' + siteAuthor.initials + '</div>' +
+        '<div style="width:64px;height:64px;border-radius:50%;background:#0f172a;color:#ffffff;display:flex;align-items:center;justify-content:center;font-family:Plus Jakarta Sans,sans-serif;font-weight:700;font-size:1.1rem;flex:0 0 64px;" aria-hidden="true">' + siteAuthor.initials + '</div>' +
         '<div class="desc"><h3>' + siteAuthor.name + '</h3><p class="mb-0">' + siteAuthor.bio + '</p></div>';
     });
 

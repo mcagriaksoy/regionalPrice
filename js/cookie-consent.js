@@ -133,7 +133,7 @@
         border-radius: 18px;
         box-shadow: 0 24px 60px rgba(2, 6, 23, 0.42);
         padding: 20px;
-        font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
       }
       .rp-cookie-banner__card h2 {
         color: #f8fafc;

@@ -82,7 +82,6 @@
                 '<li><a href="' + prefix + 'privacy.html">Privacy</a></li>' +
                 '<li><a href="' + prefix + 'cookie-policy.html">Cookies</a></li>' +
                 '<li><button type="button" class="rp-linkbtn" data-open-cookie-settings>Cookie settings</button></li>' +
-                '<li><a href="https://krepza.lt/" rel="noopener">Krepza.lt</a></li>' +
               '</ul>' +
             '</div>' +
           '</div>' +

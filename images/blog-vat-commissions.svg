@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+  <title id="title">Digital VAT, Store Commissions, and Net Payout Breakdown</title>
+  <desc id="desc">Visual breakdown from gross storefront price through regional VAT/GST and platform commission to developer net payout.</desc>
+  <rect width="1200" height="630" rx="24" fill="#0f172a"/>
+  <rect x="60" y="60" width="1080" height="510" rx="18" fill="#111c30" stroke="#334155" stroke-width="2"/>
+  <text x="104" y="122" fill="#f8fafc" font-family="Poppins, Arial, sans-serif" font-size="28" font-weight="700">From Gross Store Price to Net Developer Payout</text>
+  <text x="104" y="156" fill="#94a3b8" font-family="Roboto, Arial, sans-serif" font-size="18">Why tax-inclusive VAT and 15&#8211;30% platform fees change your regional price floor</text>
+  <!-- 4 Flow Blocks -->
+  <rect x="104" y="210" width="215" height="280" rx="14" fill="#1e293b" stroke="#3b82f6" stroke-opacity="0.5" stroke-width="2"/>
+  <text x="128" y="252" fill="#93c5fd" font-family="Poppins, Arial, sans-serif" font-size="13" font-weight="700">1. GROSS PRICE</text>
+  <text x="128" y="302" fill="#f8fafc" font-family="Poppins, Arial, sans-serif" font-size="34" font-weight="700">$19.99</text>
+  <text x="128" y="346" fill="#cbd5e1" font-family="Roboto, Arial, sans-serif" font-size="16">Listed storefront</text>
+  <text x="128" y="372" fill="#cbd5e1" font-family="Roboto, Arial, sans-serif" font-size="16">price (tax-incl.)</text>
+
+  <rect x="358" y="210" width="215" height="280" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-opacity="0.5" stroke-width="2"/>
+  <text x="382" y="252" fill="#fbbf24" font-family="Poppins, Arial, sans-serif" font-size="13" font-weight="700">2. REGIONAL VAT</text>
+  <text x="382" y="302" fill="#f8fafc" font-family="Poppins, Arial, sans-serif" font-size="34" font-weight="700">-11%&#8211;23%</text>
+  <text x="382" y="346" fill="#cbd5e1" font-family="Roboto, Arial, sans-serif" font-size="16">EU VAT, UK VAT,</text>
+  <text x="382" y="372" fill="#cbd5e1" font-family="Roboto, Arial, sans-serif" font-size="16">India GST, ID PPN</text>
+
+  <rect x="612" y="210" width="215" height="280" rx="14" fill="#1e293b" stroke="#ef4444" stroke-opacity="0.5" stroke-width="2"/>
+  <text x="636" y="252" fill="#fca5a5" font-family="Poppins, Arial, sans-serif" font-size="13" font-weight="700">3. STORE CUT</text>
+  <text x="636" y="302" fill="#f8fafc" font-family="Poppins, Arial, sans-serif" font-size="34" font-weight="700">-3%&#8211;30%</text>
+  <text x="636" y="346" fill="#cbd5e1" font-family="Roboto, Arial, sans-serif" font-size="16">Steam / App Store,</text>
+  <text x="636" y="372" fill="#cbd5e1" font-family="Roboto, Arial, sans-serif" font-size="16">Paddle, or Stripe</text>
+
+  <rect x="866" y="210" width="230" height="280" rx="14" fill="#064e3b" stroke="#10b981" stroke-width="2"/>
+  <text x="890" y="252" fill="#a7f3d0" font-family="Poppins, Arial, sans-serif" font-size="13" font-weight="700">4. NET PAYOUT</text>
+  <text x="890" y="302" fill="#ffffff" font-family="Poppins, Arial, sans-serif" font-size="34" font-weight="700">Take-Home</text>
+  <text x="890" y="346" fill="#d1fae5" font-family="Roboto, Arial, sans-serif" font-size="16">Actual revenue</text>
+  <text x="890" y="372" fill="#d1fae5" font-family="Roboto, Arial, sans-serif" font-size="16">per regional sale</text>
+</svg>

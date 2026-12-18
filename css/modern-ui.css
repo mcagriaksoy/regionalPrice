@@ -18,8 +18,8 @@
   --rp-up: #067647;
   --rp-down: #b42318;
   --rp-radius: 10px;
-  --rp-font: 'Roboto', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
-  --rp-head: 'Poppins', 'Roboto', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --rp-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --rp-head: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --rp-header-h: 64px;
 }
 
