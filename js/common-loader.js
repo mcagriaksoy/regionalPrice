@@ -61,6 +61,12 @@
                 '<li><a href="' + prefix + 'api-docs.html">API</a></li>' +
                 '<li><a href="' + home + '#contact-section">Pricing audit</a></li>' +
               '</ul>' +
+              '<h4 style="margin-top:18px;">More Tools</h4>' +
+              '<ul>' +
+                '<li><a href="https://safepdf.de" target="_blank" rel="noopener">SafePDF</a></li>' +
+                '<li><a href="https://diffanydoc.com" target="_blank" rel="noopener">DiffAnyDoc</a></li>' +
+                '<li><a href="https://github.com/mcagriaksoy/Serial-Communication-GUI-Program" target="_blank" rel="noopener">AFCOM Serial Terminal</a></li>' +
+              '</ul>' +
             '</div>' +
             '<div>' +
               '<h4>Guides</h4>' +
